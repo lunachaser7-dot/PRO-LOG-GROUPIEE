@@ -1,3 +1,4 @@
+BudgetWise: A Rule-Based Personal Budget Allocation and Financial Decision Support System
 Personal Wealth & Logic Engine
 
 Clarity over every peso, dollar, and recurring bill.
