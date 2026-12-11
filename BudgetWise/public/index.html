@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetWise — Intelligent Personal Finance</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Aesthetic Split-Screen Auth Gateway -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-left">
+      <div class="auth-brand-row">
+        <img class="brand-logo auth-brand-logo" src="BudgetWise Round Logo.png" alt="BudgetWise logo" />
+        <div>
+          <span class="auth-eyebrow">PERSONAL WEALTH & LOGIC ENGINE</span>
+          <h1>BudgetWise</h1>
+        </div>
+      </div>
+
+      <h2 class="auth-headline">Clarity over every peso, dollar, and recurring bill.</h2>
+      <p class="auth-subcopy">
+        Combine visual cash-flow analytics, category caps, savings milestones, and declarative Prolog financial rules in one calm, focused workspace.
+      </p>
+
+      <div class="auth-highlights">
+        <div class="highlight-card">
+          <strong>Declarative Rule Advisory</strong>
+          <span>Real-time 50/30/20 savings checks, budget cap alerts, and discretionary spend diagnostics.</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Multi-User Isolated Vaults</strong>
+          <span>PBKDF2-SHA256 salted password hashing with per-account ledgers, budgets, and goals.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <img class="brand-logo auth-card-logo" src="BudgetWise Round Logo.png" alt="BudgetWise logo" />
+          <button id="auth-theme-btn" class="btn-secondary btn-xs" type="button">Dark / Light</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-login" class="auth-tab active" type="button">Sign In</button>
+          <button id="tab-register" class="auth-tab" type="button">Create Account</button>
+        </div>
+
+        <div id="auth-alert" class="auth-alert hidden"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-field">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn-primary auth-submit">Sign In to BudgetWise</button>
+
+          <div class="demo-box">
+            <span>Quick Demo Account:</span>
+            <button type="button" id="fill-demo-btn" class="btn-secondary btn-xs">Use Demo Credentials</button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-field">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="Your full name" required autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="reg-password">Password (min 6 characters)</label>
+            <input type="password" id="reg-password" minlength="6" placeholder="Create a strong password" required autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn-primary auth-submit">Create Account & Launch</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Authenticated Workspace -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <img class="brand-logo sidebar-brand-logo" src="BudgetWise Round Logo.png" alt="BudgetWise logo" />
+          <div>
+            <h1>BudgetWise</h1>
+            <span class="badge-engine" id="engine-status">Logic Engine Ready</span>
+          </div>
+        </div>
+
+        <div class="user-pill-card">
+          <div class="user-avatar" id="user-avatar">AR</div>
+          <div class="user-meta">
+            <strong id="user-name-display">User</strong>
+            <span id="user-email-display">user@example.com</span>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-view="dashboard">Dashboard Overview</button>
+          <button class="nav-btn" data-view="transactions">Transactions Ledger</button>
+          <button class="nav-btn" data-view="budgets">Category Budgets</button>
+          <button class="nav-btn" data-view="goals">Savings Goals</button>
+          <button class="nav-btn" data-view="rules">Prolog Rules Inspector</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="control-group">
+          <label for="month-filter">Period Filter</label>
+          <input type="month" id="month-filter" />
+          <button id="clear-month-btn" class="btn-ghost btn-xs" type="button">All Time</button>
+        </div>
+
+        <div class="control-group">
+          <label for="currency-select">Currency</label>
+          <select id="currency-select">
+            <option value="USD">USD ($)</option>
+            <option value="PHP">PHP (₱)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="JPY">JPY (¥)</option>
+          </select>
+        </div>
+
+        <button id="theme-toggle" class="btn-secondary full-width" type="button">Toggle Dark / Light</button>
+        <button id="logout-btn" class="btn-danger full-width" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Dashboard Overview</h2>
+          <p class="subtitle" id="view-subtitle">Real-time financial analytics & rule-based advisory</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="apply-recurring-btn" class="btn-secondary" type="button">Apply Recurring</button>
+          <button id="export-csv-btn" class="btn-secondary" type="button">Export CSV</button>
+          <label class="btn-secondary file-upload-label">
+            Import CSV
+            <input type="file" id="import-csv-input" accept=".csv" hidden />
+          </label>
+          <button id="open-tx-modal-btn" class="btn-primary" type="button">+ Add Transaction</button>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view-section active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Income</span>
+            <strong class="kpi-value text-green" id="kpi-income">$0.00</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Expenses</span>
+            <strong class="kpi-value text-red" id="kpi-expense">$0.00</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Net Cash Flow</span>
+            <strong class="kpi-value" id="kpi-balance">$0.00</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Savings Rate</span>
+            <strong class="kpi-value text-blue" id="kpi-savings-rate">0.0%</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Expense Breakdown by Category</h3>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="category-chart" width="420" height="260"></canvas>
+            </div>
+            <div id="category-legend" class="legend-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Income vs. Expense Comparison</h3>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="flow-chart" width="420" height="260"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Prolog Rule-Based Financial Advisor</h3>
+            <span class="pill" id="advice-count">0 Active Insights</span>
+          </div>
+          <div id="advice-list" class="advice-stack"></div>
+        </div>
+      </section>
+
+      <section id="view-transactions" class="view-section">
+        <div class="card">
+          <div class="toolbar">
+            <input type="text" id="tx-search" placeholder="Search description, category, or notes..." />
+            <select id="tx-type-filter">
+              <option value="all">All Types</option>
+              <option value="income">Income Only</option>
+              <option value="expense">Expense Only</option>
+            </select>
+            <select id="tx-cat-filter">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Recurring</th>
+                  <th class="text-right">Amount</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tx-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-budgets" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Monthly Category Caps</h3>
+            <form id="budget-form" class="inline-form">
+              <input type="text" id="budget-cat-input" placeholder="Category (e.g., Dining)" required />
+              <input type="number" id="budget-limit-input" step="0.01" min="1" placeholder="Monthly Limit" required />
+              <button type="submit" class="btn-primary">Set Budget</button>
+            </form>
+          </div>
+          <div id="budgets-list" class="budgets-grid"></div>
+        </div>
+      </section>
+
+      <section id="view-goals" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Savings Goals & Milestones</h3>
+            <form id="goal-form" class="inline-form">
+              <input type="text" id="goal-name-input" placeholder="Goal Name" required />
+              <input type="number" id="goal-current-input" step="0.01" min="0" placeholder="Initial Saved" value="0" required />
+              <input type="number" id="goal-target-input" step="0.01" min="1" placeholder="Target Amount" required />
+              <input type="date" id="goal-deadline-input" />
+              <button type="submit" class="btn-primary">Add Goal</button>
+            </form>
+          </div>
+          <div id="goals-list" class="goals-grid"></div>
+        </div>
+      </section>
+
+      <section id="view-rules" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Logic Engine Status</h3>
+            <span class="pill" id="prolog-mode-pill">Evaluating</span>
+          </div>
+          <p class="muted-text">
+            BudgetWise loads <code>rules.pl</code> into a live SWI-Prolog runtime when available; otherwise the same rules run through the built-in Python mirror. Every insight below traces back to a concrete clause.
+          </p>
+          <div class="engine-meta">
+            <div class="engine-meta-item">
+              <span class="metric-label">Backend</span>
+              <strong id="engine-backend">—</strong>
+            </div>
+            <div class="engine-meta-item">
+              <span class="metric-label">Prolog Runtime</span>
+              <strong id="engine-version">—</strong>
+            </div>
+            <div class="engine-meta-item">
+              <span class="metric-label">Facts Asserted</span>
+              <strong id="engine-facts">—</strong>
+            </div>
+            <div class="engine-meta-item">
+              <span class="metric-label">Advice Clauses</span>
+              <strong id="engine-rules">—</strong>
+            </div>
+          </div>
+          <div id="engine-facts-grid" class="fact-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Goal Feasibility Plan</h3>
+            <span class="pill" id="goal-plan-pill">Prolog computed</span>
+          </div>
+          <div id="goal-plan-list" class="goal-plan-list">
+            <p class="muted-text">No savings goals yet.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Live Predicate Console</h3>
+            <span class="pill" id="engine-query-backend">—</span>
+          </div>
+          <p class="muted-text">
+            Whitelisted goals from <code>rules.pl</code> execute against the current ledger. Pick a predicate to inspect its bindings.
+          </p>
+          <div id="prolog-query-bar" class="query-bar"></div>
+          <pre id="prolog-query-output" class="code-viewer hidden"></pre>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Declarative Logic Rules (rules.pl)</h3>
+          </div>
+          <p class="muted-text">
+            BudgetWise evaluates your SQLite ledger against formal logic predicates in <code>rules.pl</code> to surface budget breaches, savings benchmarks, envelope splits, emergency-fund runway, and goal feasibility.
+          </p>
+          <pre id="rules-code-block" class="code-viewer"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Transaction Modal -->
+  <div id="tx-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="tx-modal-title">Add Transaction</h3>
+        <button id="close-tx-modal-btn" class="btn-ghost" type="button">&times;</button>
+      </div>
+      <form id="tx-form">
+        <input type="hidden" id="tx-id" />
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="tx-type">Type</label>
+            <select id="tx-type" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="tx-date">Date</label>
+            <input type="date" id="tx-date" required />
+          </div>
+          <div class="form-field full">
+            <label for="tx-desc">Description</label>
+            <input type="text" id="tx-desc" placeholder="e.g., Grocery Store, Client Invoice" required />
+          </div>
+          <div class="form-field">
+            <label for="tx-category">Category</label>
+            <input type="text" id="tx-category" list="category-suggestions" placeholder="Select or type..." required />
+            <datalist id="category-suggestions">
+              <option value="Salary"></option>
+              <option value="Freelance"></option>
+              <option value="Housing"></option>
+              <option value="Food & Groceries"></option>
+              <option value="Dining"></option>
+              <option value="Transport"></option>
+              <option value="Utilities"></option>
+              <option value="Entertainment"></option>
+              <option value="Healthcare"></option>
+              <option value="Shopping"></option>
+              <option value="Education"></option>
+            </datalist>
+          </div>
+          <div class="form-field">
+            <label for="tx-amount">Amount</label>
+            <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-field">
+            <label for="tx-recurring">Recurring Schedule</label>
+            <select id="tx-recurring">
+              <option value="none">One-Time</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="tx-notes">Notes (Optional)</label>
+            <input type="text" id="tx-notes" placeholder="Memo or tag" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-tx-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

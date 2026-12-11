@@ -1,0 +1,70 @@
+BUDGETWISE - START HERE (WINDOWS)
+=================================
+
+1. Install Python 3.10 or newer.
+   During installation, enable "Add Python to PATH".
+
+2. Install SWI-Prolog for Windows.
+   Download the stable installer from:
+   https://www.swi-prolog.org/download/stable
+   After installation, open Command Prompt and run:
+       swipl --version
+   If Windows says "swipl is not recognized", add the SWI-Prolog bin folder
+   (commonly C:\Program Files\swipl\bin) to your Windows PATH, then reopen
+   Command Prompt.
+
+3. Extract this ZIP file to a folder, for example:
+       C:\BudgetWise
+
+4. Open Command Prompt in the extracted BudgetWise folder.
+
+5. Install the Python packages:
+       python -m pip install -r requirements.txt
+
+6. Start BudgetWise in a browser:
+       run_browser.bat
+   Then open:
+       http://127.0.0.1:5050
+
+   Optional desktop window:
+       run_budgetwise.bat
+
+7. Sign in using the demo account:
+       Email:    demo@budgetwise.app
+       Password: BudgetWise123!
+
+   Or choose Register to create a real account. New accounts start with
+   default category budgets, an empty transaction ledger, no sample goals,
+   and PHP (Philippine Peso) as the default currency.
+
+SWI-PROLOG INTEGRATION
+----------------------
+The rule knowledge base is rules.pl. The Prolog command-line bridge is
+prolog_driver.pl. server.py sends the user's financial facts to SWI-Prolog,
+evaluates rules, and returns advice and calculated metrics to the interface.
+
+The app tries the native pyswip bridge first, then the swipl command-line
+bridge. If neither is installed/configured, it uses a clearly labelled
+Python mirror so the interface can still open. For a project presentation
+that demonstrates actual SWI-Prolog execution, install SWI-Prolog and confirm
+that `swipl --version` works before launching the app.
+
+DATABASE
+--------
+The new SQLite database is created automatically at:
+    data\budgetwise.db
+
+To reset the local database, close BudgetWise and delete that file. The
+built-in demo account and its illustrative records will be created again
+when the application starts. Do not delete the database if you need to keep
+your registered users or financial records.
+
+TESTS
+-----
+After installing the requirements, run:
+    run_tests.bat
+or:
+    python -m unittest tests.smoke_test -v
+
+The tests check the Prolog bridge tiers, rule outputs, metrics, and the
+whitelisted Prolog query interface.

@@ -1,0 +1,13 @@
+flask>=3.0.0
+flask-cors>=4.0.0
+pywebview>=5.0.0
+pyswip>=0.3.0
+pyinstaller>=6.0.0
+
+# Native SWI-Prolog advisory engine (optional but recommended).
+# pyswip wraps the SWI-Prolog C runtime, so the system runtime must be present:
+#   Ubuntu/Debian : sudo apt install swi-prolog-nox
+#   macOS         : brew install swi-prolog
+#   Windows       : install the stable package from https://www.swi-prolog.org/download/stable
+# If SWI-Prolog is missing, the app automatically falls back to the Python
+# mirror of rules.pl (same thresholds, labeled "Python mirror" in the UI).

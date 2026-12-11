@@ -1,0 +1,22 @@
+BUDGETWISE WINDOWS DESKTOP APP
+==============================
+
+QUICK RUN (desktop window, Python required)
+1. Extract this ZIP to a normal folder, e.g. C:\BudgetWise.
+2. Install Python 3.10+ from python.org. During setup, enable "Add Python to PATH".
+3. Open the extracted BudgetWise folder.
+4. Double-click START_DESKTOP.bat. It installs the Python packages and opens BudgetWise in its own desktop window.
+5. To create a desktop shortcut: right-click START_DESKTOP.bat > Show more options > Send to > Desktop (create shortcut).
+
+BUILD A STANDALONE EXE (Python not needed on the target PC)
+1. On the Windows PC used to build, install Python 3.10+ and enable Add Python to PATH.
+2. Extract the ZIP, then double-click BUILD_WINDOWS.bat.
+3. Wait for the build to finish. The executable will be in dist\BudgetWise.exe.
+4. Copy BudgetWise.exe to the Windows PC where you want to use it and double-click it.
+5. The packaged app stores its database in %LOCALAPPDATA%\BudgetWise\data so data persists between launches.
+
+NOTES
+- The standalone EXE must be built on Windows; this project cannot produce a native Windows EXE from macOS/Linux.
+- The desktop window uses the Microsoft Edge WebView2 runtime. Most Windows 10/11 systems already have it. If prompted, install the Microsoft Edge WebView2 Runtime from Microsoft's official site.
+- SWI-Prolog is optional. Without it, BudgetWise uses its built-in Python mirror for the logic advisor.
+- Demo login: demo@budgetwise.app / BudgetWise123!
